@@ -1,12 +1,14 @@
 import json
 from pathlib import Path
-
 import numpy as np
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 
 from face import analyze
 
 app = FastAPI(title="Face Login Demo", docs_url=None, redoc_url=None, openapi_url=None)
+app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173"],
+                   allow_methods=["POST"], allow_headers=["*"])
 USERS = Path(__file__).parent / "users.json"  # temporary, database comes later
 MIN_SIMILARITY = 0.41  # higher = stricter
 
