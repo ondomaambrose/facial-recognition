@@ -2,6 +2,12 @@
 
 AI course assignment by Ondoma Ambrose, 300 Level Computer Science, Covenant University
 
+## Live demo
+https://facial-recognition-six.vercel.app/
+
+Sign up with your name and face, then log in to see your name and emotion.
+The first request can take about a minute while the server wakes up.
+
 ## Features
 
 - Registers a person's face with their name
@@ -44,3 +50,31 @@ is matched to the closest registered one, if it is close enough.
 ## Privacy
 
 Face photos are stored only on your computer and are not uploaded to GitHub.
+
+## Web demo
+- **Frontend:** React and Tailwind, hosted on Vercel
+- **Backend:** FastAPI and OpenCV (YuNet, SFace, FER+), hosted on Render
+
+The web backend uses lighter models than the desktop scripts so it can run on a free server.
+
+### Run it locally
+Backend:
+```
+cd backend
+py -3.13 -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python download_models.py
+python -m uvicorn main:app --reload
+```
+Frontend, in a second terminal:
+```
+cd frontend
+npm install
+npm run dev
+```
+
+### Demo limitations
+- A photo of a registered person could fool the login
+- Signups are erased when the server restarts or sleeps
+- The server stores a numeric face description, not the photo
